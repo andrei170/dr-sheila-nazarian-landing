@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nazarian Plastic Surgery - Beverly Hills Board-Certified Plastic Surgeon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f8f7f5;
+      --bg-card: #f2f0ec;
+      --ink: #1a1a1a;
+      --ink-secondary: #3d3d3d;
+      --ink-muted: #6b6b6b;
+      --gold: #8b6914;
+      --gold-bright: #a87d1a;
+      --red: #c0392b;
+      --green: #2e7d32;
+      --border: rgba(26,26,26,0.10);
+      --border-strong: rgba(26,26,26,0.22);
+      --accent-soft: rgba(139,105,20,0.06);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      padding: 10px 24px;
+      background: var(--ink);
+      color: #fff !important;
+      border-radius: 2px;
+      font-size: 11px !important;
+      letter-spacing: 0.13em !important;
+      transition: background 0.2s ease !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; color: #fff !important; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-cta-mobile { display: block; }
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--bg-alt); }
+    .section-dark { background: var(--ink); }
+
+    /* HERO */
+    .hero {
+      padding: 96px 0 88px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 64px;
+      align-items: center;
+    }
+    @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(139,105,20,0.22);
+      border-radius: 100px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(40px, 5.5vw, 68px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; font-weight: 400; }
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+      margin-bottom: 36px;
+      max-width: 540px;
+    }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+    .btn-primary {
+      display: inline-block;
+      padding: 15px 34px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary:hover { background: var(--gold); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-block;
+      padding: 15px 34px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-meta {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .hero-meta-item .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* LEAD MAGNET CARD */
+    .lead-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 24px rgba(26,26,26,0.07);
+    }
+    .lead-card-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .lead-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .lead-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+      margin-bottom: 22px;
+    }
+    .lead-card .checklist {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .lead-card .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      padding: 5px 0;
+      line-height: 1.5;
+    }
+    .lead-card .checklist li::before {
+      content: '';
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .form-row { display: flex; gap: 10px; margin-bottom: 10px; }
+    .form-input {
+      flex: 1;
+      padding: 13px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .form-input:focus { border-color: var(--gold); }
+    .form-submit {
+      padding: 13px 22px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+    .form-submit:hover { background: var(--gold); }
+    .form-note {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* TRUST BAR */
+    .trust-bar {
+      background: var(--ink);
+      padding: 32px 0;
+    }
+    .trust-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 24px;
+    }
+    .trust-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      color: rgba(255,255,255,0.82);
+    }
+    .trust-chip .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+    /* SERVICE GRID */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 10px;
+    }
+    @media (max-width: 900px) { .service-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .service-grid { grid-template-columns: 1fr; } }
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 26px 22px;
+      transition: border-color 0.2s ease;
+    }
+    .service-card:hover { border-color: var(--gold); }
+    .service-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .service-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+    .price-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 100px;
+      display: inline-block;
+    }
+
+    /* SECTION HEADING */
+    .section-heading { margin-bottom: 48px; }
+    .section-tag {
+      display: inline-block;
+      padding: 4px 11px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(139,105,20,0.2);
+      border-radius: 100px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section-heading h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .section-heading h2 em { color: var(--gold); font-style: italic; }
+    .section-heading p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+      max-width: 580px;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 64px;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-text h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .about-text h2 em { color: var(--gold); font-style: italic; }
+    .about-text p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+    .about-creds {
+      margin-top: 28px;
+    }
+    .about-cred-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+    .about-cred-item:last-child { border-bottom: 0; }
+    .about-cred-item strong { color: var(--ink); font-weight: 600; }
+    .cred-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid rgba(139,105,20,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .about-press-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 32px 28px;
+    }
+    .press-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .press-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .press-item:last-child { border-bottom: 0; }
+    .press-item-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .press-item-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* VIDEO SECTION */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .video-placeholder {
+      aspect-ratio: 16/9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 48px;
+    }
+    .video-play-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .video-play-btn::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 20px solid #fff;
+      margin-left: 4px;
+    }
+    .video-caption {
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+    .video-caption strong { color: var(--ink-secondary); }
+
+    /* FAQ */
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+    .faq-q {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .faq-a {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+    }
+
+    /* EMAIL CAPTURE SECTION */
+    .email-section {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 0;
+      text-align: center;
+    }
+    .email-section h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .email-section p {
+      font-size: 17px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+    .email-form {
+      display: flex;
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .email-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 14px 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      outline: none;
+    }
+    .email-form input:focus { border-color: var(--gold); }
+    .email-form button {
+      padding: 14px 24px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .email-form button:hover { background: var(--gold); }
+
+    /* DISCLAIMER */
+    .disclaimer-bar {
+      background: rgba(26,26,26,0.04);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      text-align: center;
+    }
+    .disclaimer-bar p {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 52px 0;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-address {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .footer-links a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-legal {
+      font-size: 11px;
+      color: var(--ink-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 60px 0 52px; }
+      .section { padding: 52px 0; }
+      .container { padding: 0 20px; }
+      .nav-inner { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Nazarian <span>Plastic Surgery</span></a>
+    <ul class="nav-links">
+      <li><a href="#procedures">Procedures</a></li>
+      <li><a href="#about">Dr. Nazarian</a></li>
+      <li><a href="#virtual">Virtual Consult</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#consult" class="nav-cta">Book Consultation</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-kicker">Beverly Hills &nbsp;|&nbsp; Board-Certified Plastic Surgery</div>
+        <h1>Beverly Hills plastic surgery. Emmy-nominated. <em>Five practices, one standard.</em></h1>
+        <p class="hero-sub">Dr. Sheila Nazarian, MD, MMM. Board-certified plastic surgeon. Columbia, Einstein, USC. Nazarian Plastic Surgery, Spa26, The Skin Spot, NAZARIANSKIN, and the Nazarian Institute - five brands, one standard of care.</p>
+        <div class="hero-ctas">
+          <a href="#consult" class="btn-primary">Request Consultation</a>
+          <a href="#virtual" class="btn-outline">Virtual Consult</a>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-item"><span class="dot"></span>Beverly Hills, CA</div>
+          <div class="hero-meta-item"><span class="dot"></span>1M+ Instagram</div>
+          <div class="hero-meta-item"><span class="dot"></span>Emmy-Nominated</div>
+        </div>
+      </div>
+
+      <!-- LEAD MAGNET CARD -->
+      <div class="hero-right" id="guide">
+        <div class="lead-card">
+          <div class="lead-card-tag">Free Download</div>
+          <h3>The Beverly Hills Decision Guide</h3>
+          <p>What to ask at a consultation. When non-surgical is the right answer first. How out-of-state patients approach planning their trip. Surgeon-authored, 8 pages.</p>
+          <ul class="checklist">
+            <li>Consultation checklist (surgical + non-surgical)</li>
+            <li>Procedure decision framework</li>
+            <li>Skin prep protocol for any procedure</li>
+            <li>Out-of-LA logistics guide</li>
+          </ul>
+          <div class="form-row">
+            <input type="email" class="form-input" placeholder="Your email address" />
+            <button type="button" class="form-submit">Get Guide</button>
+          </div>
+          <p class="form-note">No spam. Unsubscribe anytime. For educational purposes - not medical advice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <div class="trust-chip"><span class="dot"></span>Board-Certified Plastic Surgeon (ABPS)</div>
+      <div class="trust-chip"><span class="dot"></span>Columbia University BA</div>
+      <div class="trust-chip"><span class="dot"></span>Albert Einstein College of Medicine</div>
+      <div class="trust-chip"><span class="dot"></span>USC Combined Residency</div>
+      <div class="trust-chip"><span class="dot"></span>USC Marshall MMM</div>
+      <div class="trust-chip"><span class="dot"></span>Emmy-Nominated</div>
+      <div class="trust-chip"><span class="dot"></span>Netflix-Featured</div>
+      <div class="trust-chip"><span class="dot"></span>1M+ Instagram</div>
+      <div class="trust-chip"><span class="dot"></span>296+ Yelp Reviews</div>
+    </div>
+  </div>
+</div>
+
+<!-- REGULATED DISCLAIMER -->
+<div class="disclaimer-bar">
+  <div class="container">
+    <p><strong>Medical Notice:</strong> Plastic surgery and aesthetic procedures involve risk. Results vary. Individual outcomes depend on anatomy, health history, procedure selection, and other factors. This page provides educational information, not medical advice. Schedule a consultation for personalized assessment. As with any surgical procedure, results are not guaranteed.</p>
+  </div>
+</div>
+
+<!-- SERVICE STACK -->
+<section class="section" id="procedures">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-tag">Procedures and Services</div>
+      <h2>Four practices. <em>One physician-led standard.</em></h2>
+      <p>From medical-grade skincare to board-certified surgical outcomes, every service in the Nazarian portfolio operates under Dr. Nazarian's clinical oversight.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-label">Primary Practice</div>
+        <div class="service-name">Nazarian Plastic Surgery</div>
+        <div class="service-desc">Board-certified surgical procedures. Rhinoplasty, breast augmentation, facelift, body contouring. Beverly Hills standard of care. In-person and virtual consultation options.</div>
+        <div class="price-hint">Surgical consultations available</div>
+      </div>
+      <div class="service-card">
+        <div class="service-label">Med-Spa</div>
+        <div class="service-name">Spa26</div>
+        <div class="service-desc">Medical-grade non-surgical aesthetics. Botox, dermal fillers, laser treatments, skin rejuvenation. Physician-supervised. The entry point for patients considering non-surgical or surgical options.</div>
+        <div class="price-hint">Injectable treatments available</div>
+      </div>
+      <div class="service-card">
+        <div class="service-label">Medical Skincare</div>
+        <div class="service-name">The Skin Spot + NAZARIANSKIN</div>
+        <div class="service-desc">Surgeon-formulated skincare for daily and clinical use. NAZARIANSKIN: luxury medical-grade line. The Skin Spot: curated professional skincare retail. What Dr. Nazarian actually uses and recommends.</div>
+        <div class="price-hint">Skincare retail and DTC</div>
+      </div>
+      <div class="service-card">
+        <div class="service-label">Education and Non-Profit</div>
+        <div class="service-name">Nazarian Institute</div>
+        <div class="service-desc">Non-profit education and outreach organization founded by Dr. Nazarian. Building toward operator education for cosmetic practitioners and medical entrepreneurs. @thinkbig on Instagram.</div>
+        <div class="price-hint">Operator waitlist opening soon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-tag">Dr. Sheila Nazarian</div>
+        <h2>Board-certified surgeon. USC Marshall MMM. <em>Builder of five brands.</em></h2>
+        <p>Dr. Sheila Nazarian completed her BA in economics and premedical studies at Columbia University, her medical degree at Albert Einstein College of Medicine (Yeshiva University), and her combined plastic surgery residency at USC. She then returned to USC Marshall for a Masters in Medical Management.</p>
+        <p>That credential is rare among plastic surgeons. It reflects not just surgical training, but a structured understanding of how to build and manage medical enterprises. Nazarian Plastic Surgery, Spa26, The Skin Spot, NAZARIANSKIN, and the Nazarian Institute are the result of that training put into practice.</p>
+        <p>Dr. Nazarian has been Emmy-nominated and featured on Netflix. Her practice is based at 120 S Spalding Drive, Beverly Hills, CA, with over 296 verified Yelp reviews and 3,300+ patient photos.</p>
+        <div class="about-creds">
+          <div class="about-cred-item">
+            <div class="cred-icon">C</div>
+            <div><strong>Columbia University</strong> - BA Economics and Premedical Studies</div>
+          </div>
+          <div class="about-cred-item">
+            <div class="cred-icon">E</div>
+            <div><strong>Albert Einstein College of Medicine (Yeshiva)</strong> - MD</div>
+          </div>
+          <div class="about-cred-item">
+            <div class="cred-icon">U</div>
+            <div><strong>USC Combined Plastic Surgery Residency</strong> - Board Certification (ABPS)</div>
+          </div>
+          <div class="about-cred-item">
+            <div class="cred-icon">M</div>
+            <div><strong>USC Marshall</strong> - Masters in Medical Management (MMM)</div>
+          </div>
+          <div class="about-cred-item">
+            <div class="cred-icon">E</div>
+            <div><strong>Emmy-Nominated</strong> - Featured on Netflix</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-press-card">
+        <div class="press-label">Press and Media</div>
+        <div class="press-item">
+          <div class="press-item-name">Emmy Nomination</div>
+          <div class="press-item-desc">Recognized in the Emmy nomination process. Rare distinction among board-certified plastic surgeons.</div>
+        </div>
+        <div class="press-item">
+          <div class="press-item-name">Netflix Feature</div>
+          <div class="press-item-desc">Dr. Nazarian featured in Netflix programming. National media profile beyond the Beverly Hills market.</div>
+        </div>
+        <div class="press-item">
+          <div class="press-item-name">1M+ Instagram</div>
+          <div class="press-item-desc">Verified @drsheilanazarian audience. Plus @themodelsurgeon, @spa26.official, @theskinspotbeverlyhills, @thinkbig.</div>
+        </div>
+        <div class="press-item">
+          <div class="press-item-name">296+ Yelp Reviews</div>
+          <div class="press-item-desc">Yelp-verified Beverly Hills practice. 3,304+ patient photos.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section class="section" id="video">
+  <div class="container">
+    <div class="section-heading" style="text-align:center;">
+      <div class="section-tag">Watch</div>
+      <h2>Meet Dr. Nazarian</h2>
+      <p style="margin: 0 auto;">Beverly Hills plastic surgery, explained in her own words.</p>
+    </div>
+    <div class="video-wrapper">
+      <!-- AG1 note: Replace VIDEO_ID below with the actual YouTube video ID for Dr. Nazarian's intro reel.
+           Suggested: search YouTube for "Sheila Nazarian plastic surgery" or "drsheilanazarian" and use a real video ID.
+           Example format: src="https://www.youtube.com/embed/ACTUAL_VIDEO_ID?rel=0" -->
+      <div class="video-placeholder">
+        <div class="video-play-btn"></div>
+        <div class="video-caption"><strong>Dr. Sheila Nazarian</strong><br>Intro reel - Beverly Hills Plastic Surgery</div>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--ink-muted); text-align:center; margin-top:14px;">Results shown are individual patient experiences. Results vary.</p>
+  </div>
+</section>
+
+<!-- VIRTUAL CONSULT -->
+<section class="section section-alt" id="virtual">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-tag">Out-of-State Patients</div>
+      <h2>Not in Los Angeles? <em>We see patients from everywhere.</em></h2>
+      <p>Many of Dr. Nazarian's surgical patients fly in from Houston, Dallas, New York, Miami, Chicago, and internationally. Virtual consultations make the process accessible before you commit to travel.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 28px 24px;">
+        <div class="service-label">Step 1</div>
+        <div class="service-name">Virtual Consultation</div>
+        <div class="service-desc">Submit photos and complete an intake form. Dr. Nazarian reviews your goals and anatomy, then conducts a video consultation to discuss realistic outcomes and surgical approach. Paid consultation ($300, credited toward surgical fee if you proceed).</div>
+      </div>
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 28px 24px;">
+        <div class="service-label">Step 2</div>
+        <div class="service-name">Surgery Planning</div>
+        <div class="service-desc">Pre-op labs, surgery date coordination, and post-op care planning before you travel. You arrive in Beverly Hills knowing exactly what to expect at every stage of the process.</div>
+      </div>
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 28px 24px;">
+        <div class="service-label">Step 3</div>
+        <div class="service-name">Travel and Surgery</div>
+        <div class="service-desc">Surgery at 120 S Spalding Drive, Beverly Hills. We can recommend nearby hotels and concierge recovery services for patients without a local support system during recovery.</div>
+      </div>
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 28px 24px;">
+        <div class="service-label">Step 4</div>
+        <div class="service-name">Post-Op Follow-Up</div>
+        <div class="service-desc">Virtual check-ins for out-of-state patients reduce the need for return travel during recovery. We coordinate your post-op protocol before you leave Beverly Hills.</div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 36px;">
+      <a href="#consult" class="btn-primary">Book Virtual Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL CAPTURE -->
+<div class="email-section" id="consult">
+  <div class="container">
+    <h2>Request a consultation</h2>
+    <p>In-person (Beverly Hills) or virtual. Tell us your goals and we will reach out within one business day to discuss next steps.</p>
+    <div class="email-form">
+      <input type="email" placeholder="Your email address" />
+      <button type="button">Request Consult</button>
+    </div>
+    <p style="font-size:12px; color:var(--ink-muted); margin-top:12px;">Or call the practice directly. We respond to all consultation requests within one business day.</p>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-heading" style="text-align:center;">
+      <div class="section-tag">Frequently Asked Questions</div>
+      <h2>Common questions <em>before your consultation.</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Is Dr. Nazarian board-certified?</div>
+        <div class="faq-a">Yes. Dr. Sheila Nazarian is board-certified by the American Board of Plastic Surgery (ABPS). She completed her combined plastic surgery residency at the University of Southern California (USC) and holds additional training from Columbia University, Albert Einstein College of Medicine, and a Masters in Medical Management (MMM) from USC Marshall.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you see patients from outside Los Angeles?</div>
+        <div class="faq-a">Yes. Many of Dr. Nazarian's patients travel from other cities and countries for surgery in Beverly Hills. We offer paid virtual consultations ($300, credited toward your surgical fee) for out-of-state patients before they commit to travel. We can also provide hotel and recovery service recommendations for patients without a local support system.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is the difference between Nazarian Plastic Surgery and Spa26?</div>
+        <div class="faq-a">Nazarian Plastic Surgery is the surgical practice, focused on board-certified plastic surgery procedures. Spa26 is the Beverly Hills med-spa, offering non-surgical aesthetic treatments including Botox, dermal fillers, laser, and skin treatments under medical supervision. Many patients begin at Spa26 before considering surgery. Both operate under Dr. Nazarian's clinical oversight.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is NAZARIANSKIN and how is it different from The Skin Spot?</div>
+        <div class="faq-a">NAZARIANSKIN is Dr. Nazarian's luxury medical-grade skincare line, formulated for clinical-level results. The Skin Spot is a curated skincare retail offering covering a broader range of physician-recommended products. Both are developed with the same standard of care that guides the practice and the Spa26 protocols.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is the Nazarian Institute?</div>
+        <div class="faq-a">The Nazarian Institute is a non-profit education and outreach organization founded by Dr. Nazarian. It reflects her commitment to education beyond patient care - including building resources for practitioners and medical entrepreneurs in the aesthetic industry. Follow @thinkbig on Instagram for updates on the Institute's programs.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are surgical results guaranteed?</div>
+        <div class="faq-a">No surgical outcomes are guaranteed. Results vary based on individual anatomy, health history, procedure selection, healing, and other factors. As with any surgical procedure, complications are possible. Dr. Nazarian will discuss realistic expectations, risks, and your specific situation during your consultation. All content on this page is educational and does not constitute medical advice.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="padding: 80px 0; text-align: center; background: var(--ink);">
+  <div class="container">
+    <div style="max-width: 580px; margin: 0 auto;">
+      <div style="font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-bottom:18px;">Beverly Hills / 120 S Spalding Drive</div>
+      <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(30px,4vw,48px); font-weight:500; color:#fff; line-height:1.12; margin-bottom:18px;">Board-certified. Emmy-nominated. <em style="color:var(--gold);">Five practices, one consultation.</em></h2>
+      <p style="font-size:17px; color:rgba(255,255,255,0.72); line-height:1.7; margin-bottom:36px;">In-person Beverly Hills consultation or virtual. Tell us your goals and we will be in touch within one business day.</p>
+      <a href="#consult" style="display:inline-block; padding:15px 38px; background:#fff; color:var(--ink); font-size:12px; font-weight:700; letter-spacing:0.13em; text-transform:uppercase; text-decoration:none; border-radius:2px; transition:all 0.2s ease;">Request Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLAIMER - FOOTER LEVEL -->
+<div class="disclaimer-bar">
+  <div class="container">
+    <p>Plastic surgery and aesthetic procedures involve risk. Results vary. Individual results depend on anatomy, health history, procedure selection, surgeon technique, and other factors. This website provides educational information and does not constitute medical advice. No outcomes are guaranteed. Schedule a consultation with a board-certified plastic surgeon for personalized assessment. Pricing shown is representative and subject to change based on individual treatment plans. &copy; Nazarian Plastic Surgery, Beverly Hills, CA.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo">Nazarian <span>Plastic Surgery</span></div>
+    <div class="footer-address">120 S Spalding Drive, Beverly Hills, CA&nbsp; |&nbsp; @drsheilanazarian&nbsp; |&nbsp; @spa26.official&nbsp; |&nbsp; @theskinspotbeverlyhills&nbsp; |&nbsp; @thinkbig</div>
+    <div class="footer-links">
+      <a href="#procedures">Procedures</a>
+      <a href="#about">About Dr. Nazarian</a>
+      <a href="#virtual">Virtual Consult</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://aiautomatedgrowth.com">AG1 Consulting</a>
+    </div>
+    <div class="footer-legal">This page was built as a demo by AG1 Consulting to illustrate funnel architecture for Nazarian Plastic Surgery. It is not the official Nazarian Plastic Surgery website. Content is educational and does not constitute medical advice. For the official practice, visit nazarianplasticsurgery.com.</div>
+  </div>
+</footer>
+
+</body>
+</html>
